@@ -1,0 +1,30 @@
+{
+  "source": "Archival photographs and documents with original editorial camera moves, score, Korean and English prologue narration and subtitles.",
+  "photo_credits": "res://assets/cinematics/photo_edit.json",
+  "historical_references": [
+    "https://www.archives.gov/milestone-documents/armistice-agreement-restoration-south-korean-state",
+    "https://history.state.gov/historicaldocuments/frus1969-76ve12/d284",
+    "https://history.state.gov/historicaldocuments/frus1969-76ve12/d285",
+    "https://www.army.mil/article/63742/jsa_battalion_honors_fallen_officers_on_35th_anniversary",
+    "https://digitallibrary.un.org/record/555528/files/S_12263-EN.pdf"
+  ],
+  "fiction_begins": "Two couriers miss their call on the evening of 21 August in Chapter 2. The prologue recounts the documented September agreement before introducing this alternate outcome.",
+  "format": {
+    "video": "Ogg Theora",
+    "audio": "Vorbis",
+    "resolution": [
+      1280,
+      800
+    ],
+    "briefing_fps": 18,
+    "menu_fps": 24
+  },
+  "duration_seconds": {
+    "briefing_intro": 210,
+    "briefing_paul_bunyan": 53,
+    "briefing_border_breakthrough": 55,
+    "briefing_covert_supply": 60,
+    "briefing_kaesong_capture": 64,
+    "menu_battle_loop": 16
+  }
+}

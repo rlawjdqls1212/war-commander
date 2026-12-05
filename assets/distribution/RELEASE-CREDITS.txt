@@ -1,0 +1,74 @@
+War Commander: Panmunjom 1976 | War Commander: 판문점 1976
+Release credits / 배포판 자료 표기
+
+Game assets / 게임 제작
+The vehicle and infantry meshes, aircraft, scenery, unit portraits and markers, effect atlases, tactical map geometry and field sound bank in this edition are built for this project. The 64 field sounds are synthesized for this game. The score contains six compositions for Panmunjom 1976 dedicated under CC0 1.0. The archive readings are newly rendered in English and Korean from the campaign script with the stock M1 voice of Supertonic 2. The game ships the rendered narration. Generative AI assisted with code, text, speech, score-production tools and the seamless meadow material.
+https://creativecommons.org/publicdomain/zero/1.0/
+https://huggingface.co/Supertone/supertonic-2
+https://huggingface.co/Supertone/supertonic-2/blob/main/LICENSE
+
+Fonts / 글꼴
+Nanum Gothic Regular (NAVER), SIL Open Font License 1.1.
+IBM Plex Mono Medium (IBM), SIL Open Font License 1.1.
+DejaVu Sans, Bitstream Vera / DejaVu license. Original license texts accompany the game.
+https://github.com/google/fonts/tree/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/nanumgothic
+https://github.com/google/fonts/tree/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/ibmplexmono
+https://dejavu-fonts.github.io/
+
+Maps / 지형 및 지도
+Elevation courtesy of Mapzen terrain tiles and the U.S. Geological Survey (SRTM / GMTED2010).
+Waterways © OpenStreetMap contributors. OpenStreetMap data is available under the Open Database License (ODbL) 1.0. Machine-readable strategic map and waterway data accompany the release. The campaign's operational boundaries and period interpretation were designed for this game.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Building surfaces / 건물 재질
+Powered by Poly Haven. Wall and roof maps are supplied under CC0.
+https://polyhaven.com/license
+
+https://polyhaven.com/a/grey_roof_tiles
+https://polyhaven.com/a/plastered_wall_02
+
+Archive photographs and documents / 기록 사진과 문서
+The films crop, grade and animate these historical images. The optional Korean store cover uses the KTV photograph of the poplar removal. The primary store cover, page banner and background use artwork created with generative AI. Open the source panel in the prologue to see individual shot credits.
+
+Removing the poplar after the Panmunjom axe incident / 판문점 도끼만행사건 관련 미루나무 제거 작업
+Korea TV (KTV) · Gongu Madang / 한국정책방송원(KTV) · 공유마당
+Korea Open Government License Type 1 (attribution) / 공공누리 제1유형
+https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13071780
+https://www.kogl.or.kr/info/license.do#01-tab
+
+The Panmunjom incident, photographed from a UNC guard post
+U.S. National Archives · 100310683
+U.S. federal government work, public domain in the United States
+https://catalog.archives.gov/id/100310683
+
+Panmunjom / 판문점
+Korea TV (KTV) · Gongu Madang / 한국정책방송원(KTV) · 공유마당
+Korea Open Government License Type 1 (attribution) / 공공누리 제1유형
+https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200018&wrtSn=13071611
+https://www.kogl.or.kr/info/license.do#01-tab
+
+The poplar and the Bridge of No Return in winter
+Wbfergus / Wikimedia Commons
+Public domain worldwide, released by photographer Wbfergus
+https://commons.wikimedia.org/wiki/File:The_Bridge_of_No_Return,_CP-3_Dec_75a.jpg
+
+A winter view toward Checkpoint 3 in the Joint Security Area
+Wbfergus / Wikimedia Commons
+Public domain worldwide, released by photographer Wbfergus
+https://commons.wikimedia.org/wiki/File:KPA7-CP3a.jpg
+
+White House contact sheet from President Ford’s visit to Korea
+David Hume Kennerly / Gerald R. Ford Presidential Library
+U.S. federal government work, public domain in the United States
+https://www.fordlibrarymuseum.gov/sites/default/files/pdf_documents/library/whphotos/a2134_nlgrf.jpg
+
+White House minutes recording the proposal to fell the poplar
+U.S. Department of State · FRUS, vol. E–12, doc. 285
+U.S. federal government work, public domain in the United States
+https://static.history.state.gov/frus/frus1969-76ve12/pdf/d285.pdf#page=1
+
+Game engine: Godot Engine 4.7.2 (MIT). Godot and its bundled components are credited in Godot-LICENSE.txt and Godot-COPYRIGHT.txt.
+https://godotengine.org/license/

@@ -1,0 +1,249 @@
+{
+  "photos": {
+    "bridge": {
+      "id": "bridge",
+      "filename": "bridge.jpg",
+      "date": "1975-12",
+      "caption_ko": "새잎이 나기 전의 미루나무와 돌아오지 않는 다리",
+      "caption_en": "The poplar and the Bridge of No Return in winter",
+      "credit": "Wbfergus / Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Bridge_of_No_Return,_CP-3_Dec_75a.jpg",
+      "license": "Public domain worldwide, released by photographer Wbfergus"
+    },
+    "incident": {
+      "id": "incident",
+      "filename": "incident.jpg",
+      "date": "1976-08-18",
+      "caption_ko": "유엔군 초소에서 촬영한 판문점 사건 현장",
+      "caption_en": "The Panmunjom incident, photographed from a UNC guard post",
+      "credit": "U.S. National Archives · 100310683",
+      "source_url": "https://catalog.archives.gov/id/100310683",
+      "rights_source_url": "https://commons.wikimedia.org/wiki/File:Axe_Murder_Incident.jpg",
+      "license": "U.S. federal government work, public domain in the United States"
+    },
+    "seoul_contact": {
+      "id": "seoul_contact",
+      "filename": "seoul_contact.jpg",
+      "date": "1974-11-22",
+      "caption_ko": "포드 대통령의 방한을 기록한 백악관 밀착인화지",
+      "caption_en": "White House contact sheet from President Ford’s visit to Korea",
+      "credit": "David Hume Kennerly / Gerald R. Ford Presidential Library",
+      "source_url": "https://www.fordlibrarymuseum.gov/sites/default/files/pdf_documents/library/whphotos/a2134_nlgrf.jpg",
+      "rights_source_url": "https://commons.wikimedia.org/wiki/File:Ford_A2134_NLGRF_photo_contact_sheet_(1974-11-22)(Gerald_Ford_Library).jpg",
+      "license": "U.S. federal government work, public domain in the United States"
+    },
+    "tree_decision": {
+      "id": "tree_decision",
+      "filename": "tree_decision.jpg",
+      "date": "1976-08-19",
+      "kind": "document",
+      "caption_ko": "미루나무 제거안을 대통령에게 올리기로 한 백악관 회의록 첫 장",
+      "caption_en": "White House minutes recording the proposal to fell the poplar",
+      "credit": "U.S. Department of State · FRUS, vol. E–12, doc. 285",
+      "source_url": "https://static.history.state.gov/frus/frus1969-76ve12/pdf/d285.pdf#page=1",
+      "license": "U.S. federal government work, public domain in the United States"
+    },
+    "removal": {
+      "id": "removal",
+      "filename": "removal.jpg",
+      "date": "1976-08",
+      "caption_ko": "판문점 미루나무 제거 작업",
+      "caption_en": "The crew cutting down the poplar at Panmunjom",
+      "credit": "한국정책방송원(KTV) · 공유마당",
+      "credit_en": "Korea TV (KTV) · Gongu Madang",
+      "source_title_en": "Removing the poplar after the Panmunjom axe incident",
+      "license_en": "Korea Open Government License Type 1 (attribution)",
+      "source_title": "판문점 도끼만행사건 관련 미루나무 제거 작업",
+      "source_url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13071780",
+      "license": "공공누리 제1유형 / Korea Open Government License Type 1 (attribution)",
+      "license_url": "https://www.kogl.or.kr/info/license.do#01-tab",
+      "date_note": "KTV catalog gives 1976-08-20. Military histories date the operation to 1976-08-21. The photograph is credited to the month and the historical event is dated separately."
+    },
+    "checkpoint": {
+      "id": "checkpoint",
+      "filename": "checkpoint.jpg",
+      "date": "1976-01",
+      "caption_ko": "공동경비구역에서 바라본 제3초소",
+      "caption_en": "A winter view toward Checkpoint 3 in the Joint Security Area",
+      "credit": "Wbfergus / Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:KPA7-CP3a.jpg",
+      "license": "Public domain worldwide, released by photographer Wbfergus"
+    },
+    "honor": {
+      "id": "honor",
+      "filename": "honor.jpg",
+      "date": "1976-08",
+      "caption_ko": "요코타 기지에서 두 장교의 유해를 봉송하는 의장대",
+      "caption_en": "An honor guard receives the officers’ remains at Yokota Air Base",
+      "credit": "SSgt Mike Creen / U.S. Department of Defense",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_transfer_cases_of_Major_(MAJ)_Arthur_G._Bonifas_and_First_Lieutenant_(1LT)_Mark_T._Barrett_are_placed_in_vans_by_a_US_Army_military_police_honor_guard_DF-SN-85-05230.jpg",
+      "license": "U.S. federal government work, public domain in the United States"
+    },
+    "panmunjom": {
+      "id": "panmunjom",
+      "filename": "panmunjom.jpg",
+      "date": "1970-12-02",
+      "caption_ko": "판문점에서 촬영한 건물과 차량",
+      "caption_en": "Cars and visitors at Panmunjom",
+      "credit": "한국정책방송원(KTV) · 공유마당",
+      "credit_en": "Korea TV (KTV) · Gongu Madang",
+      "source_title_en": "Panmunjom",
+      "license_en": "Korea Open Government License Type 1 (attribution)",
+      "source_title": "판문점",
+      "source_url": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200018&wrtSn=13071611",
+      "license": "공공누리 제1유형 / Korea Open Government License Type 1 (attribution)",
+      "license_url": "https://www.kogl.or.kr/info/license.do#01-tab"
+    },
+    "telegram": {
+      "id": "telegram",
+      "filename": "telegram.jpg",
+      "date": "1976-08-21",
+      "caption_ko": "판문점 사건과 평양의 상황을 보고한 베이징 주재 미국 연락사무소의 전보",
+      "caption_en": "U.S. Liaison Office in Beijing reporting on Panmunjom and Pyongyang",
+      "credit": "U.S. Department of State / Gerald R. Ford Presidential Library",
+      "source_url": "https://www.fordlibrarymuseum.gov/sites/default/files/pdf_documents/library/document/0324/1553750.pdf#page=6",
+      "license": "U.S. federal government work, public domain in the United States",
+      "date_note": "Document facsimile. Page 6 of the scanned folder, Washington cable from the U.S. Liaison Office in Peking, 210353Z AUG 76.",
+      "kind": "document"
+    },
+    "armistice": {
+      "id": "armistice",
+      "filename": "armistice.jpg",
+      "date": "1976",
+      "caption_ko": "판문점의 옛 정전협정 조인장",
+      "caption_en": "The original armistice building at Panmunjom",
+      "credit": "Wbfergus / Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:North_Korean_Peace_Museum_(1976)_-_Panmunjom.jpg",
+      "license": "Public domain worldwide, released by photographer Wbfergus"
+    },
+    "kaesong": {
+      "id": "kaesong",
+      "filename": "kaesong.jpg",
+      "date": "1951",
+      "caption_ko": "개성 정전회담 개회 전 이야기를 나누는 종군기자들",
+      "caption_en": "Correspondents confer before an armistice session in Kaesong",
+      "credit": "U.S. Army Signal Corps / National Archives · 292619",
+      "source_url": "https://catalog.archives.gov/id/292619",
+      "rights_source_url": "https://commons.wikimedia.org/wiki/File:Korean_War_Peace_talks._Kaesong,_Korea_-_NARA_-_292619.jpg",
+      "license": "U.S. federal government work, public domain in the United States"
+    }
+  },
+  "films": {
+    "briefing_intro": [
+      {
+        "at": 0,
+        "photo": "bridge"
+      },
+      {
+        "at": 37,
+        "photo": "incident"
+      },
+      {
+        "at": 71,
+        "photo": "seoul_contact"
+      },
+      {
+        "at": 103,
+        "photo": "tree_decision"
+      },
+      {
+        "at": 127,
+        "photo": "removal"
+      },
+      {
+        "at": 160,
+        "photo": "checkpoint"
+      }
+    ],
+    "briefing_paul_bunyan": [
+      {
+        "at": 0,
+        "photo": "incident"
+      },
+      {
+        "at": 15,
+        "photo": "honor"
+      },
+      {
+        "at": 28,
+        "photo": "removal"
+      },
+      {
+        "at": 40,
+        "photo": "bridge"
+      }
+    ],
+    "briefing_border_breakthrough": [
+      {
+        "at": 0,
+        "photo": "bridge"
+      },
+      {
+        "at": 14,
+        "photo": "seoul_contact"
+      },
+      {
+        "at": 28,
+        "photo": "panmunjom"
+      },
+      {
+        "at": 41,
+        "photo": "checkpoint"
+      }
+    ],
+    "briefing_covert_supply": [
+      {
+        "at": 0,
+        "photo": "checkpoint"
+      },
+      {
+        "at": 15,
+        "photo": "panmunjom"
+      },
+      {
+        "at": 29,
+        "photo": "telegram"
+      },
+      {
+        "at": 44,
+        "photo": "bridge"
+      }
+    ],
+    "briefing_kaesong_capture": [
+      {
+        "at": 0,
+        "photo": "armistice"
+      },
+      {
+        "at": 15,
+        "photo": "seoul_contact"
+      },
+      {
+        "at": 32,
+        "photo": "kaesong"
+      },
+      {
+        "at": 49,
+        "photo": "bridge"
+      }
+    ],
+    "menu_battle_loop": [
+      {
+        "at": 0,
+        "photo": "removal"
+      },
+      {
+        "at": 4,
+        "photo": "incident"
+      },
+      {
+        "at": 8,
+        "photo": "panmunjom"
+      },
+      {
+        "at": 12,
+        "photo": "bridge"
+      }
+    ]
+  }
+}

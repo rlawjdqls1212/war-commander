@@ -1,0 +1,43 @@
+{
+  "provider": "Poly Haven",
+  "license_url": "https://polyhaven.com/license",
+  "api_credit": "Powered by Poly Haven",
+  "assets": [
+    {
+      "asset": "plastered_wall_02",
+      "map": "Diffuse",
+      "path": "assets/environment/buildings/plastered_wall_02_diff_1k.jpg",
+      "source": "https://polyhaven.com/a/plastered_wall_02",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_02/plastered_wall_02_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "sha256": "0a316ffd3f953a902325c06afb5a5863bbf71d13a353f9d85378562adca79603"
+    },
+    {
+      "asset": "plastered_wall_02",
+      "map": "nor_gl",
+      "path": "assets/environment/buildings/plastered_wall_02_nor_gl_1k.jpg",
+      "source": "https://polyhaven.com/a/plastered_wall_02",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_02/plastered_wall_02_nor_gl_1k.jpg",
+      "license": "CC0-1.0",
+      "sha256": "0f1b4ea0c4707ea133f133c020923bddd8610a43a153281dad15d49f39ad9624"
+    },
+    {
+      "asset": "grey_roof_tiles",
+      "map": "Diffuse",
+      "path": "assets/environment/buildings/grey_roof_tiles_diff_1k.jpg",
+      "source": "https://polyhaven.com/a/grey_roof_tiles",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_roof_tiles/grey_roof_tiles_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "sha256": "f61107b70cf56074c9db09384a332620c94c678ed2baabfae78029a8242e49a3"
+    },
+    {
+      "asset": "grey_roof_tiles",
+      "map": "nor_gl",
+      "path": "assets/environment/buildings/grey_roof_tiles_nor_gl_1k.jpg",
+      "source": "https://polyhaven.com/a/grey_roof_tiles",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_roof_tiles/grey_roof_tiles_nor_gl_1k.jpg",
+      "license": "CC0-1.0",
+      "sha256": "99546fdc2978d0950a2c61fe94dbd4230bb7825944bb4e4e7ad586839fdc721d"
+    }
+  ]
+}

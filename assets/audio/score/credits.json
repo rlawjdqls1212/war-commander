@@ -1,0 +1,51 @@
+{
+  "album": "War Commander: Panmunjom 1976",
+  "rights": "CC0-1.0",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "scope": "The compositions and recordings listed here are dedicated to the public domain under CC0 1.0 Universal.",
+  "production": "Original music composed and synthesized for War Commander: Panmunjom 1976.",
+  "tracks": [
+    {
+      "file": "alert_watchword.ogg",
+      "title_ko": "영시의 암구호",
+      "title_en": "Watchword at Zero Hour",
+      "tempo_bpm": 100,
+      "use": "Main menu"
+    },
+    {
+      "file": "alert_sealed_dispatch.ogg",
+      "title_ko": "봉인된 전문",
+      "title_en": "Sealed Dispatch",
+      "tempo_bpm": 96,
+      "use": "Operations"
+    },
+    {
+      "file": "alert_muster_clock.ogg",
+      "title_ko": "집결 시각",
+      "title_en": "Muster Clock",
+      "tempo_bpm": 120,
+      "use": "Deployment"
+    },
+    {
+      "file": "alert_red_minute.ogg",
+      "title_ko": "붉은 분침",
+      "title_en": "Red Minute",
+      "tempo_bpm": 144,
+      "use": "Combat"
+    },
+    {
+      "file": "alert_crosscurrent.ogg",
+      "title_ko": "교차 신호",
+      "title_en": "Crosscurrent",
+      "tempo_bpm": 128,
+      "use": "Combat"
+    },
+    {
+      "file": "alert_last_corridor.ogg",
+      "title_ko": "마지막 회랑",
+      "title_en": "The Last Corridor",
+      "tempo_bpm": 150,
+      "use": "Combat"
+    }
+  ]
+}

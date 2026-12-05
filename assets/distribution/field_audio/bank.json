@@ -1,0 +1,145 @@
+{
+  "cannon": [
+    "res://assets/distribution/field_audio/cannon_105.wav",
+    "res://assets/distribution/field_audio/cannon_120.wav",
+    "res://assets/distribution/field_audio/cannon_85.wav"
+  ],
+  "cannon_far": [
+    "res://assets/distribution/field_audio/cannon_105_far.wav",
+    "res://assets/distribution/field_audio/cannon_120_far.wav",
+    "res://assets/distribution/field_audio/cannon_85_far.wav"
+  ],
+  "rifle": [
+    "res://assets/distribution/field_audio/rifle_556.wav",
+    "res://assets/distribution/field_audio/rifle_762.wav",
+    "res://assets/distribution/field_audio/rifle_127.wav"
+  ],
+  "rifle_far": [
+    "res://assets/distribution/field_audio/rifle_556_far.wav",
+    "res://assets/distribution/field_audio/rifle_762_far.wav",
+    "res://assets/distribution/field_audio/rifle_127_far.wav"
+  ],
+  "autocannon": [
+    "res://assets/distribution/field_audio/autocannon_a.wav",
+    "res://assets/distribution/field_audio/autocannon_b.wav"
+  ],
+  "autocannon_far": [
+    "res://assets/distribution/field_audio/autocannon_a_far.wav",
+    "res://assets/distribution/field_audio/autocannon_b_far.wav"
+  ],
+  "artillery": [
+    "res://assets/distribution/field_audio/artillery_a.wav",
+    "res://assets/distribution/field_audio/artillery_b.wav"
+  ],
+  "artillery_far": [
+    "res://assets/distribution/field_audio/artillery_a_far.wav",
+    "res://assets/distribution/field_audio/artillery_b_far.wav"
+  ],
+  "missile": [
+    "res://assets/distribution/field_audio/missile_a.wav",
+    "res://assets/distribution/field_audio/missile_b.wav"
+  ],
+  "missile_far": [
+    "res://assets/distribution/field_audio/missile_a_far.wav",
+    "res://assets/distribution/field_audio/missile_b_far.wav"
+  ],
+  "explosion": [
+    "res://assets/distribution/field_audio/explosion_a.wav",
+    "res://assets/distribution/field_audio/explosion_b.wav"
+  ],
+  "explosion_far": [
+    "res://assets/distribution/field_audio/explosion_a_far.wav",
+    "res://assets/distribution/field_audio/explosion_b_far.wav"
+  ],
+  "destruction": [
+    "res://assets/distribution/field_audio/destruction_a.wav",
+    "res://assets/distribution/field_audio/destruction_b.wav"
+  ],
+  "destruction_far": [
+    "res://assets/distribution/field_audio/destruction_a_far.wav",
+    "res://assets/distribution/field_audio/destruction_b_far.wav"
+  ],
+  "impact_vehicle": [
+    "res://assets/distribution/field_audio/impact_vehicle_a.wav",
+    "res://assets/distribution/field_audio/impact_vehicle_b.wav"
+  ],
+  "impact_vehicle_far": [
+    "res://assets/distribution/field_audio/impact_vehicle_a_far.wav",
+    "res://assets/distribution/field_audio/impact_vehicle_b_far.wav"
+  ],
+  "impact_water": [
+    "res://assets/distribution/field_audio/impact_water_a.wav",
+    "res://assets/distribution/field_audio/impact_water_b.wav"
+  ],
+  "impact_water_far": [
+    "res://assets/distribution/field_audio/impact_water_a_far.wav",
+    "res://assets/distribution/field_audio/impact_water_b_far.wav"
+  ],
+  "impact_small": [
+    "res://assets/distribution/field_audio/impact_small_a.wav",
+    "res://assets/distribution/field_audio/impact_small_b.wav"
+  ],
+  "impact_small_far": [
+    "res://assets/distribution/field_audio/impact_small_a_far.wav",
+    "res://assets/distribution/field_audio/impact_small_b_far.wav"
+  ],
+  "impact_autocannon": [
+    "res://assets/distribution/field_audio/impact_autocannon_a.wav",
+    "res://assets/distribution/field_audio/impact_autocannon_b.wav"
+  ],
+  "impact_autocannon_far": [
+    "res://assets/distribution/field_audio/impact_autocannon_a_far.wav",
+    "res://assets/distribution/field_audio/impact_autocannon_b_far.wav"
+  ],
+  "smoke": [
+    "res://assets/distribution/field_audio/smoke_a.wav",
+    "res://assets/distribution/field_audio/smoke_b.wav"
+  ],
+  "smoke_far": [
+    "res://assets/distribution/field_audio/smoke_a_far.wav",
+    "res://assets/distribution/field_audio/smoke_b_far.wav"
+  ],
+  "engine_tracked_idle": [
+    "res://assets/distribution/field_audio/engine_tracked_idle.wav"
+  ],
+  "engine_tracked_move": [
+    "res://assets/distribution/field_audio/engine_tracked_move.wav"
+  ],
+  "engine_wheeled_idle": [
+    "res://assets/distribution/field_audio/engine_wheeled_idle.wav"
+  ],
+  "engine_wheeled_move": [
+    "res://assets/distribution/field_audio/engine_wheeled_move.wav"
+  ],
+  "helicopter": [
+    "res://assets/distribution/field_audio/helicopter.wav"
+  ],
+  "jet": [
+    "res://assets/distribution/field_audio/jet.wav"
+  ],
+  "jet_sortie": [
+    "res://assets/distribution/field_audio/jet_sortie.wav"
+  ],
+  "fire": [
+    "res://assets/distribution/field_audio/fire.wav"
+  ],
+  "ambience_wind": [
+    "res://assets/distribution/field_audio/ambience_wind.wav"
+  ],
+  "ambience_water": [
+    "res://assets/distribution/field_audio/ambience_water.wav"
+  ],
+  "ambience_leaves": [
+    "res://assets/distribution/field_audio/ambience_leaves.wav"
+  ],
+  "ui_click": [
+    "res://assets/distribution/field_audio/ui_click.wav"
+  ],
+  "ambience": [
+    "res://assets/distribution/field_audio/ambience_wind.wav"
+  ],
+  "engine": [
+    "res://assets/distribution/field_audio/engine_tracked_idle.wav",
+    "res://assets/distribution/field_audio/engine_wheeled_idle.wav"
+  ]
+}

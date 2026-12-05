@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d141a">
+  <title>War Commander: Panmunjom 1976</title>
+  <link rel="preload" as="image" href="./loading-battle.jpg" fetchpriority="high">
+  <style>
+    :root { color-scheme: dark; --paper: #f3f0e6; --gold: #edc990; --muted: #c1ced2; }
+    * { box-sizing: border-box; }
+    html, body, #canvas { margin: 0; width: 100%; height: 100%; background: #0d141a; }
+    body { overflow: hidden; font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+    #canvas { display: block; outline: none; }
+    #boot { position: fixed; inset: 0; isolation: isolate; overflow: auto; color: var(--paper); background: #152129; transition: opacity .36s ease-out; }
+    #boot.leaving { opacity: 0; pointer-events: none; }
+    #landscape, #boot::before { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #landscape { object-fit: cover; object-position: 58% 46%; z-index: -2; filter: saturate(.57) brightness(.86); }
+    #boot::before { content: ""; z-index: -1; background: linear-gradient(0deg, #0b151c 0%, rgba(11,22,30,.91) 13%, rgba(12,29,40,.29) 43%, transparent 71%), linear-gradient(180deg, rgba(7,14,22,.65), transparent 19%); }
+    .page { min-height: 100%; min-height: 100svh; width: min(100%, 1680px); margin: auto; padding: max(28px, env(safe-area-inset-top)) clamp(24px, 6vw, 108px) max(clamp(26px, 5.5vh, 64px), env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 14px; border-bottom: 1px solid #f3f0e64d; }
+    .location { display: flex; align-items: center; gap: 12px; font-size: .79rem; font-weight: 700; letter-spacing: .065em; text-shadow: 0 1px 8px #111; }
+    .location::before { content: ""; width: 22px; height: 3px; background: var(--gold); }
+    button { cursor: pointer; color: var(--paper); font: inherit; }
+    #language { flex: none; white-space: nowrap; padding: 6px 10px; min-height: 34px; font-size: .8rem; border: 1px solid #b7bcb287; border-radius: 3px; background: #101917b3; }
+    button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    main { margin-top: auto; padding-top: clamp(84px, 24vh, 280px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(270px, .7fr); align-items: end; gap: clamp(32px, 6vw, 96px); }
+    .operation { margin: 0 0 13px; color: var(--gold); font-weight: 700; font-size: clamp(.8rem, 1.2vw, 1rem); letter-spacing: .09em; }
+    .date { font-family: Consolas, "Courier New", monospace; letter-spacing: .13em; }
+    .sep { display: inline-block; vertical-align: middle; width: 24px; height: 1px; margin: 0 11px; background: #efc379a8; }
+    h1 { margin: 0; font-family: system-ui, sans-serif; font-size: clamp(40px, 5.4vw, 86px); font-weight: 800; line-height: 1.04; letter-spacing: -.055em; text-shadow: 0 2px 24px #0b110a52; }
+    .installment { display: block; margin-top: .26em; color: var(--gold); font-size: .5em; font-weight: 600; line-height: 1.12; letter-spacing: -.025em; }
+    .progress-block { min-width: 0; align-self: end; padding-left: clamp(18px, 2vw, 32px); border-left: 1px solid #bdccc35c; }
+    .status-row, .subrow { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    #status { font-size: clamp(15px, 1.4vw, 21px); font-weight: 700; line-height: 1.35; }
+    #percent, #amount { font-family: Consolas, "Courier New", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #percent { color: var(--gold); font-size: clamp(23px, 2.3vw, 38px); font-weight: 500; }
+    #track { background: #c6d0b746; height: 4px; margin: 12px 0 9px; position: relative; overflow: hidden; }
+    #fill { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+    #track.waiting #fill { width: 16%; transform: none; animation: search 1.9s ease-in-out infinite alternate; }
+    @keyframes search { from { left: 0; } to { left: 84%; } }
+    .subrow { min-height: 20px; align-items: flex-start; }
+    #hint { color: var(--muted); font-size: .82rem; line-height: 1.5; overflow-wrap: anywhere; }
+    #amount { color: var(--muted); font-size: .78rem; }
+    #retry { margin-top: 12px; min-height: 39px; padding: 6px 20px; background: var(--gold); color: #121713; border: 0; border-radius: 3px; font-size: .92rem; font-weight: 700; }
+    [hidden] { display: none !important; }
+    @media (max-width: 840px) {
+      main { grid-template-columns: 1fr; gap: 26px; }
+      .progress-block { padding: 16px 0 0; border-left: 0; border-top: 1px solid #bdccc35c; }
+    }
+    @media (max-width: 600px) {
+      #landscape { object-position: 62% center; }
+      .page { padding-top: max(20px, env(safe-area-inset-top)); }
+      h1 { font-size: clamp(34px, 8.4vw, 50px); }
+      .sep { width: 14px; margin: 0 7px; }
+      .subrow { flex-wrap: wrap; gap: 2px 12px; }
+      #amount { margin-left: auto; }
+    }
+    @media (max-height: 450px) {
+      .page { padding-top: 14px; padding-bottom: 16px; }
+      main { padding-top: 24px; }
+      h1 { font-size: 48px; }
+      main { gap: 12px; }
+      .progress-block { padding-top: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #boot { transition: none; }
+      #track.waiting #fill { left: 0; animation: none; }
+    }
+  </style>
+  $GODOT_HEAD_INCLUDE
+</head>
+<body>
+  <canvas id="canvas" tabindex="-1" aria-label="War Commander: Panmunjom 1976"></canvas>
+  <div id="boot">
+    <img id="landscape" src="./loading-battle.jpg" alt="" fetchpriority="high">
+    <div class="page">
+      <header>
+        <span id="location" class="location">Kaesong outskirts · Campaign scene</span>
+        <button type="button" id="language" lang="ko">한국어</button>
+      </header>
+      <main>
+        <div>
+          <p class="operation"><span class="date">1976.08.24</span><span class="sep" aria-hidden="true"></span><span id="operation">Covert Supply Line</span></p>
+          <h1><span lang="en">War Commander</span><span class="installment"><span id="title">Panmunjom</span> 1976</span></h1>
+        </div>
+        <div class="progress-block">
+          <div class="status-row"><span id="status" role="status" aria-live="polite">Opening campaign files</span><span id="percent" aria-hidden="true"></span></div>
+          <div id="track" class="waiting" role="progressbar" aria-labelledby="status" aria-valuemin="0" aria-valuemax="100"><span id="fill"></span></div>
+          <div class="subrow"><span id="hint"></span><span id="amount"></span></div>
+          <button type="button" id="retry" hidden>Try again</button>
+          <noscript>Enable JavaScript to start the game. JavaScript를 켜고 페이지를 새로고침하세요.</noscript>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context || !new Audio().canPlayType("audio/ogg; codecs=vorbis")) return;
+
+      // Long cues stay compressed on disk and stream through the browser's media decoder.
+      let context, master, decks, requested, audible, failure, prefetched = "";
+      let generation = 0, output = 1, level = 1, fadeSeconds = 0, cleanup;
+      const events = ["pointerdown", "pointerup", "keydown"];
+      function initialize() {
+        if (context) return;
+        context = new Context();
+        master = context.createGain();
+        master.gain.value = output;
+        master.connect(context.destination);
+        decks = [0, 1].map(() => {
+          const media = new Audio();
+          media.preload = "auto";
+          const gain = context.createGain();
+          gain.gain.value = 0;
+          context.createMediaElementSource(media).connect(gain).connect(master);
+          media.addEventListener("error", () => {
+            if (requested?.media === media && media.error) failure?.();
+          });
+          return { media, gain, file: "" };
+        });
+      }
+      function ramp(param, value, seconds) {
+        const now = context.currentTime;
+        if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(now);
+        else {
+          const held = param.value;
+          param.cancelScheduledValues(now);
+          param.setValueAtTime(held, now);
+        }
+        param.linearRampToValueAtTime(value, now + seconds);
+      }
+      function setSource(deck, file) {
+        if (deck.file === file) return;
+        deck.file = file;
+        deck.media.src = new URL("./" + encodeURIComponent(file), document.baseURI).href;
+        deck.media.load();
+      }
+      function warmStandby() {
+        if (!prefetched || !decks || !requested || audible !== requested) return;
+        const standby = decks.find(deck => deck !== requested);
+        if (standby.media.paused) setSource(standby, prefetched);
+      }
+      function mix(deck, token) {
+        if (token !== generation || deck !== requested || audible === deck) return;
+        audible = deck;
+        decks.forEach(other => ramp(other.gain.gain, other === deck ? level : 0, fadeSeconds));
+        clearTimeout(cleanup);
+        cleanup = setTimeout(() => {
+          if (token !== generation) return;
+          decks.find(other => other !== deck).media.pause();
+          warmStandby();
+        }, (fadeSeconds + 0.07) * 1000);
+      }
+      function attempt(deck, token) {
+        if (!deck) return;
+        deck.media.play().then(() => mix(deck, token)).catch(error => {
+          if (token === generation && error.name !== "NotAllowedError" && error.name !== "AbortError") failure?.();
+        });
+      }
+      function unlock() {
+        if (!context) return;
+        if (context.state !== "running") context.resume().catch(() => {});
+        if (requested?.media.paused && !requested.media.ended) attempt(requested, generation);
+      }
+      events.forEach(event => window.addEventListener(event, unlock, {capture: true, passive: true}));
+      window.panmunjomScore = {
+        onFailure(callback) { failure = callback; },
+        setOutput(value) {
+          output = value;
+          if (master) ramp(master.gain, value, 0.025);
+        },
+        setLevel(value, seconds) {
+          level = value;
+          if (requested === audible && audible) ramp(audible.gain.gain, value, seconds);
+        },
+        play(file, loop, start, gain, seconds) {
+          try { initialize(); } catch (_) { failure?.(); return; }
+          const token = ++generation;
+          clearTimeout(cleanup);
+          prefetched = "";
+          level = gain;
+          fadeSeconds = seconds;
+          const deck = decks.find(other => other.file === file) || decks.find(other => other !== audible);
+          requested = deck;
+          if (deck !== audible) {
+            deck.media.pause();
+            ramp(deck.gain.gain, 0, 0);
+            setSource(deck, file);
+            deck.media.loop = loop;
+            const seek = () => {
+              if (token === generation && isFinite(deck.media.duration)) deck.media.currentTime = start % deck.media.duration;
+            };
+            if (deck.media.readyState >= 1) seek();
+            else deck.media.addEventListener("loadedmetadata", seek, {once: true});
+          } else {
+            // A fast menu return can select the still-audible deck during a pending load.
+            audible = null;
+          }
+          attempt(deck, token);
+        },
+        prefetch(file) { prefetched = file; warmStandby(); },
+        position() { return requested?.media.currentTime || 0; },
+        remaining() {
+          if (!requested || requested !== audible) return -1;
+          const media = requested.media;
+          if (media.ended) return 0;
+          return !media.paused && isFinite(media.duration) ? media.duration - media.currentTime : -1;
+        },
+        stop() {
+          generation++;
+          clearTimeout(cleanup);
+          failure = null;
+          prefetched = "";
+          requested = null;
+          audible = null;
+          decks?.forEach(deck => {
+            deck.media.pause();
+            deck.media.removeAttribute("src");
+            deck.file = "";
+            deck.media.load();
+          });
+          events.forEach(event => window.removeEventListener(event, unlock, true));
+          context?.close().catch(() => {});
+        }
+      };
+    })();
+  </script>
+  <script>
+    (() => {
+      const config = $GODOT_CONFIG;
+      const ui = Object.fromEntries(["canvas","boot","language","location","operation","title","status","percent","track","fill","hint","amount","retry"].map(id => [id, document.getElementById(id)]));
+      const copy = {
+        ko: { location: "개성 외곽 · 캠페인 장면", operation: "비밀 보급선 차단", title: "판문점", boot: "작전 자료를 여는 중", download: "게임 파일 다운로드 중", prepare: "작전 메뉴를 여는 중", error: "게임을 열 수 없습니다", ended: "게임이 종료되었습니다", retry: "다시 시도", restart: "다시 실행", waiting: "준비에 시간이 걸리고 있습니다.", failed: "연결을 확인한 뒤 다시 시도하세요.", interrupted: "실행이 중단되었습니다. 페이지를 다시 열어 주세요.", feature: "이 브라우저에서 필요한 기능을 사용할 수 없습니다.", local: "게임을 웹 서버 주소로 열어 주세요." },
+        en: { location: "Kaesong outskirts · Campaign scene", operation: "Covert Supply Line", title: "Panmunjom", boot: "Opening campaign files", download: "Downloading game files", prepare: "Opening the operation menu", error: "Unable to start the game", ended: "Game closed", retry: "Try again", restart: "Play again", waiting: "Loading is taking longer than usual.", failed: "Check your connection and try again.", interrupted: "The game stopped running. Reload the page to start again.", feature: "A required browser feature is unavailable.", local: "Open the game from its web server address." }
+      };
+      let languagePreference = "";
+      try {
+        const saved = localStorage.getItem("panmunjom.boot.language");
+        if (saved === "ko" || saved === "en") languagePreference = saved;
+      } catch (_) {}
+      let lang = languagePreference || "en";
+      let stage = "boot", reason = "", feature = "", stalled = false, ready = false;
+      let received = 0, size = 0, lastChange = Date.now();
+
+      function renderLanguage() {
+        const c = copy[lang];
+        document.documentElement.lang = lang;
+        document.title = "War Commander: " + c.title + " 1976";
+        ui.language.textContent = lang === "ko" ? "English" : "한국어";
+        ui.language.lang = lang === "ko" ? "en" : "ko";
+        for (const id of ["location","operation","title"]) ui[id].textContent = c[id];
+        ui.retry.textContent = stage === "ended" ? c.restart : c.retry;
+        ui.canvas.setAttribute("aria-label", document.title);
+        ui.status.textContent = c[stage];
+        ui.hint.textContent = reason ? c[reason] + (feature ? " " + feature : "") : stalled ? c.waiting : "";
+        ui.retry.hidden = stage !== "error" && stage !== "ended" && !stalled;
+      }
+      function rememberLanguage(language) {
+        languagePreference = language;
+        try { localStorage.setItem("panmunjom.boot.language", language); } catch (_) {}
+      }
+      window.panmunjomGetLanguagePreference = () => languagePreference;
+      window.panmunjomSetGameLanguage = (language, remember) => {
+        if (language !== "ko" && language !== "en") return;
+        lang = language;
+        if (remember) rememberLanguage(lang);
+        renderLanguage();
+      };
+      ui.language.onclick = () => {
+        lang = lang === "ko" ? "en" : "ko";
+        rememberLanguage(lang);
+        renderLanguage();
+      };
+      ui.retry.onclick = () => window.location.reload();
+      renderLanguage();
+
+      const watchdog = window.setInterval(() => {
+        if (!stalled && stage !== "error" && Date.now() - lastChange > 45000) {
+          stalled = true;
+          renderLanguage();
+        }
+      }, 5000);
+
+      function setStage(next) {
+        if (ready || stage === "error" || stage === "ended") return;
+        if (stage !== next || stalled) {
+          stage = next;
+          stalled = false;
+          lastChange = Date.now();
+          renderLanguage();
+        }
+      }
+      function fail(type, missing = "") {
+        if (ready) return;
+        clearInterval(watchdog);
+        reason = type;
+        feature = missing;
+        stage = "error";
+        ui.track.hidden = true;
+        ui.percent.hidden = true;
+        ui.amount.hidden = true;
+        renderLanguage();
+      }
+      function exitGame(code) {
+        window.panmunjomScore?.stop();
+        clearInterval(watchdog);
+        ui.boot.inert = false;
+        ui.boot.classList.remove("leaving");
+        if (!ui.boot.isConnected) document.body.appendChild(ui.boot);
+        ready = false;
+        if (code !== 0) { fail("interrupted"); return; }
+        stage = "ended";
+        ui.track.hidden = ui.percent.hidden = ui.amount.hidden = true;
+        renderLanguage();
+        ui.retry.focus();
+      }
+      function progress(current, total) {
+        if (ready || stage === "error" || stage === "ended") return;
+        if (received !== current || size !== total) lastChange = Date.now();
+        received = current;
+        size = total;
+        const known = total > 0;
+        const finished = known && current >= total;
+        setStage(finished || stage === "prepare" ? "prepare" : "download");
+        ui.track.classList.toggle("waiting", !known);
+        if (known) {
+          const ratio = Math.min(1, Math.max(0, current / total));
+          const percent = Math.floor(ratio * 100);
+          ui.fill.style.transform = "scaleX(" + ratio + ")";
+          ui.track.setAttribute("aria-valuenow", String(percent));
+          ui.percent.textContent = percent + "%";
+        } else {
+          ui.fill.style.removeProperty("transform");
+          ui.track.removeAttribute("aria-valuenow");
+          ui.percent.textContent = "";
+        }
+        const mb = bytes => (bytes / 1000000).toFixed(1);
+        ui.amount.textContent = known ? mb(current) + " / " + mb(total) + " MB" : current > 0 ? mb(current) + " MB" : "";
+      }
+      window.panmunjomFirstFrame = () => {
+        if (ready || stage === "error" || stage === "ended") return;
+        renderLanguage();
+        ready = true;
+        clearInterval(watchdog);
+        requestAnimationFrame(() => {
+          if (!ready) return;
+          ui.boot.classList.add("leaving");
+          ui.boot.inert = true;
+          ui.canvas.focus({ preventScroll: true });
+          setTimeout(() => { if (ready) ui.boot.remove(); }, 400);
+        });
+      };
+      async function start() {
+        if (location.protocol === "file:") { fail("local"); return; }
+        try {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "$GODOT_URL";
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          });
+          const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+          if (missing.length) { fail("feature", missing.join(", ")); return; }
+          const engine = new Engine(config);
+          setStage("download");
+          await engine.startGame({ canvas: ui.canvas, onProgress: progress, onExit: exitGame });
+          setStage("prepare");
+        } catch (err) {
+          console.error(err);
+          fail("failed");
+        }
+      }
+      start();
+    })();
+  </script>
+</body>
+</html>
